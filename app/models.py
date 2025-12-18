@@ -1,0 +1,15 @@
+from sqlalchemy import Column, Integer, String, Date, JSON
+from .database import Base
+
+
+class WheelSpecification(Base):
+    __tablename__ = "wheel_specifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    formNumber = Column(String, index=True, nullable=False)
+    submittedBy = Column(String, index=True, nullable=False)
+    submittedDate = Column(Date, nullable=False)
+    fields = Column(JSON, nullable=False)
+    status = Column(String, default="Saved")
+
+
